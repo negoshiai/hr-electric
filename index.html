@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H&R Electric LLC | Powering Modern Life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #DA291C;
+            --primary-charcoal: #212121;
+            --accent-gray: #F4F6F8;
+            --white: #FFFFFF;
+            --dark-gray: #333;
+            --text-color: #d1d1d1;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--primary-charcoal);
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--primary-charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        h2 span {
+            color: var(--primary-red);
+        }
+
+        p {
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: -30px auto 60px auto;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: var(--white);
+            box-shadow: 0 0 15px rgba(218, 41, 28, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #b82317;
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(218, 41, 28, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border-color: var(--primary-red);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .diagonal-divider {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--primary-charcoal);
+            z-index: 2;
+        }
+
+        .diagonal-divider.top {
+            top: -1px;
+            clip-path: polygon(0 100%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .diagonal-divider.bottom {
+            bottom: -1px;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 0);
+        }
+
+        .bg-gray {
+            background-color: var(--accent-gray);
+            color: var(--primary-charcoal);
+        }
+        .bg-gray h2, .bg-gray h3 {
+            color: var(--primary-charcoal);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background-color 0.3s ease, padding 0.3s ease;
+        }
+        
+        .header.scrolled {
+            background-color: rgba(33, 33, 33, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .logo-bolt {
+            color: var(--primary-red);
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-red);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .hamburger-bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--white);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Hero Section */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(33, 33, 33, 0.8), rgba(33, 33, 33, 0.8)), url('https://images.unsplash.com/photo-1581092921461-8a2139f4d45f?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            padding-top: 100px;
+        }
+
+        #home .container {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .hero-content .tagline {
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 5px;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+            margin-top: 20px;
+        }
+
+        .hero-buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--primary-charcoal);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            clip-path: polygon(0 0, 100% 15%, 100% 100%, 0 85%);
+            transition: clip-path 0.4s ease-out;
+        }
+
+        .about-image:hover {
+            clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .about-text p {
+            max-width: none;
+        }
+        
+        .trust-badges {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background-color: var(--dark-gray);
+            border-radius: 5px;
+            border-left: 3px solid var(--primary-red);
+        }
+        
+        .trust-badge svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-red);
+        }
+
+        /* Services Section */
+        #services {
+            position: relative;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--primary-charcoal);
+            padding: 40px 30px;
+            border-radius: 10px;
+            border: 1px solid var(--dark-gray);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, var(--primary-red), transparent 30%);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(218, 41, 28, 0.5);
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        
+        @keyframes rotate {
+            100% {
+                transform: rotate(1turn);
+            }
+        }
+
+        .service-card-inner {
+            background-color: var(--primary-charcoal);
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            border-radius: 8px;
+            height: 100%;
+        }
+
+        .service-icon {
+            margin-bottom: 20px;
+            width: 60px;
+            height: 60px;
+            stroke: var(--primary-red);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Projects Section */
+        #projects {
+            background-color: var(--primary-charcoal);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .project-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 300px;
+            cursor: pointer;
+            clip-path: polygon(0 10%, 100% 0, 100% 90%, 0% 100%);
+        }
+        .project-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .project-item:hover img {
+            transform: scale(1.1);
+        }
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(33, 33, 33, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+        .project-item:hover .project-overlay {
+            background: linear-gradient(to top, rgba(218, 41, 28, 0.8), rgba(33, 33, 33, 0.3));
+        }
+
+        .project-overlay h3 {
+            font-size: 1.5rem;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        .project-overlay p {
+            font-size: 0.9rem;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: transform 0.4s ease 0.1s, opacity 0.4s ease 0.1s;
+        }
+
+        .project-item:hover .project-overlay h3,
+        .project-item:hover .project-overlay p {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* AI Feature Section */
+        #ai-feature {
+            background-color: var(--dark-gray);
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(218, 41, 28, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 90%, rgba(218, 41, 28, 0.1) 0%, transparent 30%);
+        }
+        .ai-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .ai-text {
+            text-align: left;
+        }
+        .ai-text h2 {
+            text-align: left;
+        }
+        .ai-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .ai-icon {
+            width: 200px;
+            height: 200px;
+            fill: var(--primary-red);
+            opacity: 0.8;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(0.95); }
+        }
+
+        /* EV Chargers CTA */
+        .ev-cta {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1632833290325-35759a16a4b1?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+            text-align: center;
+            padding: 80px 5%;
+        }
+        .ev-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .ev-cta p {
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 30px;
+        }
+        
+        /* Contact Section */
+        #contact {
+            background-color: var(--dark-gray);
+        }
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--primary-charcoal);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid #444;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--dark-gray);
+            border: 1px solid #555;
+            border-radius: 5px;
+            color: var(--white);
+            font-family: var(--font-body);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 10px rgba(218, 41, 28, 0.5);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .contact-form .btn {
+            width: 100%;
+            font-size: 1.1rem;
+            padding: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a1a1a;
+            color: #aaa;
+            padding: 60px 5%;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-content h4 {
+            color: var(--white);
+            font-family: var(--font-heading);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+        }
+        
+        .footer-content h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-red);
+        }
+
+        .footer-content p, .footer-content a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-content a:hover {
+            color: var(--primary-red);
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--dark-gray);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .social-icon:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-3px);
+        }
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid var(--dark-gray);
+            padding-top: 30px;
+            font-size: 0.9rem;
+        }
+        .footer-bottom a {
+            color: var(--white);
+            font-weight: 500;
+        }
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .ai-content {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                margin-top: 40px;
+                grid-row: 1;
+                clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 90%);
+            }
+            .ai-visual {
+                margin-top: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--primary-charcoal);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: left 0.4s ease-in-out;
+            }
+            
+            .nav.active {
+                left: 0;
+            }
+            
+            .nav-link {
+                font-size: 1.5rem;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active .hamburger-bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .hamburger-bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active .hamburger-bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas class="cursor-trail"></canvas>
+
+    <header class="header" id="header">
+        <a href="#home" class="logo">H&R Electric<span class="logo-bolt">.</span></a>
+        <nav class="nav" id="nav-menu">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="home">
+            <div class="container">
+                <div class="hero-content reveal">
+                    <p class="subtitle">SAFETY. INNOVATION. RELIABILITY.</p>
+                    <h1>Powering Modern Life</h1>
+                    <p class="tagline">The region's premier electrical solutions provider for your home and business.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">Get a Free Estimate</a>
+                        <a href="#services" class="btn btn-secondary">Our Services</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                 <h2 class="reveal">Your Expert Electrical <span>Partners</span></h2>
+                 <p class="section-subtitle reveal">We're more than just electricians. We are a team of dedicated professionals committed to delivering the highest quality service, from simple repairs to complex installations for the modern world.</p>
+                <div class="about-content reveal">
+                    <div class="about-text">
+                        <h3>Our Commitment to Excellence</h3>
+                        <p>Founded on the principles of integrity and craftsmanship, H&R Electric has grown to become a trusted name in the electrical industry. We believe in building lasting relationships with our clients by consistently exceeding expectations. Our licensed and insured technicians are not only experts in their field, but are also passionate about finding innovative solutions for every electrical need.</p>
+                        <p>We specialize in future-proofing homes and businesses, ensuring your electrical systems are safe, efficient, and ready for tomorrow's technology, including smart home integrations and EV charging stations.</p>
+                        <div class="trust-badges">
+                            <div class="trust-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,5A3,3 0 0,1 15,8A3,3 0 0,1 12,11A3,3 0 0,1 9,8A3,3 0 0,1 12,5M17.13,17C15.92,18.85 14.11,20.24 12,20.92C9.89,20.24 8.08,18.85 6.87,17C6.53,16.5 6.24,16 6,15.5C7.5,14.61 9.5,14 12,14C14.5,14 16.5,14.61 18,15.5C17.76,16 17.47,16.5 17.13,17Z" /></svg>
+                                <span>Licensed & Insured</span>
+                            </div>
+                             <div class="trust-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H14.9L10.2,22.8C10,22.9 9.75,23 9.5,23H9M10,16V19.08L13.08,16H20V4H4V16H10M11,6H13V10H11V6M11,12H13V14H11V12Z"/></svg>
+                                <span>Upfront Pricing</span>
+                            </div>
+                             <div class="trust-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M16.2 16.2L11 13V7H12.5V12.2L17 14.9L16.2 16.2Z" /></svg>
+                                <span>24/7 Emergency Service</span>
+                            </div>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1555963962-9f3c2f06e006?q=80&w=1964&auto=format&fit=crop" alt="Electrician working on a panel" class="about-image">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="bg-gray">
+            <div class="diagonal-divider top"></div>
+            <div class="container">
+                <h2 class="reveal">Our Core <span>Services</span></h2>
+                <p class="section-subtitle reveal">Providing comprehensive electrical solutions for every project size and scope. We ensure every job is completed to the highest standards of safety and quality.</p>
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <div class="service-card-inner">
+                            <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h7.5" /></svg>
+                            <h3>Residential Services</h3>
+                            <p>From custom lighting and panel upgrades to full house rewiring, we keep your home safe and powered.</p>
+                        </div>
+                    </div>
+                    <div class="service-card reveal">
+                        <div class="service-card-inner">
+                            <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18M18.75 3v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6h1.5m-1.5 3h1.5m-1.5 3h1.5M6.75 21v-2.25a2.25 2.25 0 0 1 2.25-2.25h6a2.25 2.25 0 0 1 2.25 2.25V21M6.75 3v2.25c0 .621.504 1.125 1.125 1.125h7.5c.621 0 1.125-.504 1.125-1.125V3" /></svg>
+                            <h3>Commercial Electrical</h3>
+                            <p>Specialized services for businesses, including office fit-outs, maintenance contracts, and energy-efficient lighting.</p>
+                        </div>
+                    </div>
+                    <div class="service-card reveal">
+                         <div class="service-card-inner">
+                            <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.472-2.472a.375.375 0 0 0 0-.53l-2.472-2.472M11.42 15.17 15.17 11.42m0 0L21 5.587A2.652 2.652 0 0 0 17.25 3L11.42 8.828m0 0L8.828 11.42a.375.375 0 0 0 .53 0l2.472-2.472M8.828 11.42 3 17.25a2.652 2.652 0 0 0 3.75 3.75l5.877-5.877m0 0L11.42 8.828" /></svg>
+                            <h3>Service & Repair</h3>
+                            <p>Fast, reliable troubleshooting and repairs for any electrical issue. 24/7 emergency services available.</p>
+                        </div>
+                    </div>
+                     <div class="service-card reveal">
+                         <div class="service-card-inner">
+                            <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.03 1.125 0 1.131.094 1.976 1.057 1.976 2.192V7.5M8.25 7.5h7.5m-7.5 0-1 11.383c0 .395.323.717.718.717h11.164c.395 0 .718-.322.718-.717l-1-11.383M12 11.25v2.25" /></svg>
+                            <h3>EV Charger Installation</h3>
+                            <p>Expert installation of Level 2 and DC fast chargers for all electric vehicle models. Future-proof your property.</p>
+                        </div>
+                    </div>
+                    <div class="service-card reveal">
+                         <div class="service-card-inner">
+                            <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18h16.5a1.5 1.5 0 0 1 1.5 1.5v11.25a1.5 1.5 0 0 1-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5V4.5a1.5 1.5 0 0 1 1.5-1.5Zm0 0L12 12.75l9.75-9.75" /></svg>
+                            <h3>New Construction</h3>
+                            <p>Collaborating with builders to design and implement complete electrical systems for new homes and commercial buildings.</p>
+                        </div>
+                    </div>
+                    <div class="service-card reveal">
+                         <div class="service-card-inner">
+                            <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 11.667 0l3.181-3.183m-4.991-2.691v4.992m0 0h-4.992m4.992 0-3.181-3.183a8.25 8.25 0 0 0-11.667 0l-3.181 3.183" /></svg>
+                            <h3>Remodels & Additions</h3>
+                            <p>Integrating modern electrical solutions seamlessly into your renovation projects for updated functionality and style.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="diagonal-divider bottom"></div>
+        </section>
+
+        <section id="projects">
+             <div class="container">
+                <h2 class="reveal">Showcasing Our <span>Work</span></h2>
+                <p class="section-subtitle reveal">We take pride in every project, large or small. Explore our gallery of recent work to see the quality and craftsmanship that defines H&R Electric.</p>
+                <div class="projects-grid">
+                    <div class="project-item reveal">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=2069&auto=format&fit=crop" alt="Modern kitchen lighting">
+                        <div class="project-overlay">
+                            <h3>Modern Kitchen Remodel</h3>
+                            <p>Custom under-cabinet and recessed lighting installation.</p>
+                        </div>
+                    </div>
+                     <div class="project-item reveal">
+                        <img src="https://images.unsplash.com/photo-1627483262078-353d9e0b8e7e?q=80&w=2070&auto=format&fit=crop" alt="Commercial office space">
+                        <div class="project-overlay">
+                            <h3>Commercial Office Fit-Out</h3>
+                            <p>Complete electrical systems for a new tech startup HQ.</p>
+                        </div>
+                    </div>
+                     <div class="project-item reveal">
+                        <img src="https://images.unsplash.com/photo-1627993093933-2d03704ae786?q=80&w=1974&auto=format&fit=crop" alt="EV Charger in a garage">
+                        <div class="project-overlay">
+                            <h3>Residential EV Charger</h3>
+                            <p>Tesla Wall Connector installation with dedicated circuit.</p>
+                        </div>
+                    </div>
+                    <div class="project-item reveal">
+                        <img src="https://images.unsplash.com/photo-1543269424-33a404244955?q=80&w=2070&auto=format&fit=crop" alt="Outdoor landscape lighting">
+                        <div class="project-overlay">
+                            <h3>Landscape Lighting</h3>
+                            <p>Energy-efficient LED lighting to enhance outdoor living space.</p>
+                        </div>
+                    </div>
+                     <div class="project-item reveal">
+                        <img src="https://images.unsplash.com/photo-1517673400267-0251440c45dc?q=80&w=1964&auto=format&fit=crop" alt="Electrical panel upgrade">
+                        <div class="project-overlay">
+                            <h3>Service Panel Upgrade</h3>
+                            <p>Upgraded to a 200-amp panel to support modern appliances.</p>
+                        </div>
+                    </div>
+                     <div class="project-item reveal">
+                        <img src="https://images.unsplash.com/photo-1616486790883-3d6b00806144?q=80&w=2070&auto=format&fit=crop" alt="Smart home system">
+                        <div class="project-overlay">
+                            <h3>Smart Home Integration</h3>
+                            <p>Installation of automated lighting and climate control systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ai-feature">
+            <div class="container ai-content">
+                <div class="ai-text reveal">
+                    <h2>Smart Electrical <span>Assessment</span></h2>
+                    <p>Leverage our new AI-powered tool to get an instant preliminary assessment of your project needs. Answer a few simple questions about your home or business, and our system will provide an estimated scope, potential energy savings, and recommend next steps.</p>
+                    <p>It's the modern, efficient way to start planning your next electrical upgrade or installation.</p>
+                    <a href="#contact" class="btn btn-primary">Start Your Assessment</a>
+                </div>
+                <div class="ai-visual reveal">
+                    <svg class="ai-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7,2V5H2V7H7V5C7,3.9 6.1,3 5,3H4V2H7M17,2H20C21.1,2 22,2.9 22,4V5H17V2M22,19V20C22,21.1 21.1,22 20,22H17V19H22M7,19H2V17H7V19M12,7C10.34,7 9,8.34 9,10C9,11.66 10.34,13 12,13C13.66,13 15,11.66 15,10C15,8.34 13.66,7 12,7M7,7H9C8.4,7.6 8,8.5 8,9.5V14.5C8,15.5 8.4,16.4 9,17H7V7M17,7H15C15.6,7.6 16,8.5 16,9.5V14.5C16,15.5 15.6,16.4 15,17H17V7M12,6L14,4H10L12,6M12,18L10,20H14L12,18Z" /></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="ev-cta">
+            <div class="container reveal">
+                <h2>Ready for the Electric Vehicle Revolution?</h2>
+                <p>We are certified experts in EV charger installations for all major brands. Ensure your home is ready for the future of transportation with a safe, fast, and professional charging station setup.</p>
+                <a href="#contact" class="btn btn-primary">Inquire About EV Chargers</a>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2 class="reveal">Get in <span>Touch</span></h2>
+                <p class="section-subtitle reveal">Have a project in mind or need an emergency repair? Fill out the form below or give us a call. We're ready to help.</p>
+                <form class="contact-form reveal" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="service">Service of Interest</label>
+                        <select id="service" name="service" class="form-control">
+                            <option>General Inquiry</option>
+                            <option>Residential Service</option>
+                            <option>Commercial Service</option>
+                            <option>EV Charger Installation</option>
+                            <option>New Construction / Remodel</option>
+                            <option>Emergency Repair</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" name="message" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h4>H&R Electric<span class="logo-bolt">.</span></h4>
+                <p>Your premier electrical solutions provider, committed to safety, innovation, and reliability for homes and businesses.</p>
+                <div class="social-icons">
+                     <a href="#" class="social-icon" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.81C10.44 7.31 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96C18.34 21.21 22 17.06 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg></a>
+                     <a href="#" class="social-icon" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg></a>
+                     <a href="#" class="social-icon" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.5 10.43 13 11.1V10.13H10.13V18.5H13V13.57C13 12.24 14.09 12.24 15.24 12.24C16.39 12.24 16.39 13.3 16.39 13.57L16.4 18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 6 8 5.44 7.22 5.44C6.44 5.44 5.88 6 5.88 6.88C5.88 7.62 6.38 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                 <p>123 Electric Ave<br>Anytown, USA 12345</p>
+                 <p>Phone: <a href="tel:123-456-7890">(123) 456-7890</a></p>
+                 <p>Email: <a href="mailto:contact@hrelectricllc.com">contact@hrelectricllc.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year"></span> H&R Electric LLC. All Rights Reserved. | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Mobile Nav Toggle ---
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = navMenu.querySelectorAll('.nav-link');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // --- Sticky Header ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- Scroll Reveal Animation ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+            
+            // --- Copyright Year ---
+            document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+            // --- Cursor Trail Effect ---
+            const canvas = document.querySelector('.cursor-trail');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let mouse = {
+                x: null,
+                y: null
+            };
+            
+            const points = [];
+            const maxPoints = 40;
+            const trailColor = 'rgba(218, 41, 28, 0.5)';
+
+            window.addEventListener('mousemove', function(event) {
+                mouse.x = event.x;
+                mouse.y = event.y;
+            });
+            
+            window.addEventListener('resize', function() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+            
+            class Point {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.lifetime = 0;
+                }
+                
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.lifetime / 4, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(218, 41, 28, ${1 - this.lifetime / maxPoints})`;
+                    ctx.fill();
+                }
+                
+                update() {
+                    this.lifetime++;
+                    if (this.lifetime < maxPoints) {
+                        this.draw();
+                    }
+                }
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                if (mouse.x && mouse.y) {
+                    points.unshift(new Point(mouse.x, mouse.y));
+                }
+                
+                if (points.length > maxPoints) {
+                    points.pop();
+                }
+                
+                for (let i = 0; i < points.length; i++) {
+                    points[i].update();
+                }
+                
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        });
+    </script>
+</body>
+</html>
